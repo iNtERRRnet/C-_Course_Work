@@ -10,6 +10,7 @@ using namespace std;
 
 class Level
 {
+	//from https://cplusplus.com/reference/random/
 	mt19937 generator{ random_device{}() };
 	uniform_int_distribution<int> distribution{ 1, 100 };
 
@@ -33,6 +34,7 @@ class Level
 			this->width = width;
 			this->height = height;
 			this->monsterLevel = monsterLevel;
+			//from https://stackoverflow.com/questions/17663186/initializing-a-two-dimensional-stdvector
 			this->map = vector<vector<Tile>>(height, vector<Tile>(width, Tile("empty")));
 			this->startX = startX;
 			this->startY = startY;
@@ -52,6 +54,7 @@ class Level
 			if((dice_roll >= 75 && counter >= 3) || counter == 7)
 			{
 				counter = 0;
+				//from https://cplusplus.com/reference/random/
 				static uniform_int_distribution<size_t> enemyNameDistribution{ 0, 3 };
 				*enemy = Enemy(enemyNames[enemyNameDistribution(generator)], 100, 0, 1, 10, monsterLevel);
 				return true;
@@ -71,6 +74,7 @@ class Level
 				{
 					try
 					{
+						//from https://www.geeksforgeeks.org/cpp/vector-at-in-cpp-stl/
 						map.at(currentY + i).at(currentX + j).setHasVisited(true);
 					}
 					catch(const out_of_range&)

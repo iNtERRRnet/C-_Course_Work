@@ -1,4 +1,4 @@
-//from https://www.3dgep.com/Audio/
+//from https://github.com/3dgep/Audio
 #include <Audio/Audio.hpp>
 
 //from https://stackoverflow.com/questions/79839478/including-windows-h-is-producing-errors-of-byte-ambiguous-symbol
