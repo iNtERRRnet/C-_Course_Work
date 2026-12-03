@@ -36,10 +36,11 @@ Health dropping to 0 ends the game:
 Enemy suffering from at least 3 DoT effects suffers Overload.
 - Pre-Condition: Ninae has been chosen as the player character.
 - Test steps:
-  1. Reach the end of the dungeon to encounter the boss;
-  2. Use Poison Potion;
-  3. Use Frost Potion;
-  4. Use Fire Potion;
+  1. Press W/A/S/D to move to the next map tile;
+  2. Repeat 1 until enemy encountered;
+  3. Use Poison Potion;
+  4. Use Frost Potion;
+  5. Use Fire Potion.
 - Expected result: A line will be output to the console, which informs the player that the enemy has suffered from Overload.
 
 # Demonstration
