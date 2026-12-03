@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DungerinoCrawlerino/DungerinoCrawlerino.vcxproj" Id="b1913446-3a5d-4d36-a39b-01d825cc1e89" />
+</Solution>
