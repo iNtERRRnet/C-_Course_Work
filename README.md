@@ -57,4 +57,5 @@ Enemy suffering from at least 3 DoT effects suffers Overload.
 7. https://cplusplus.com/reference/random/ - RNG library use;
 8. https://www.geeksforgeeks.org/cpp/vector-at-in-cpp-stl/ - vector access with out of bounds checking;
 9. https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes - Windows key codes;
-10. https://www.geeksforgeeks.org/cpp/setw-function-in-cpp-with-examples/ - setw() use.
+10. https://www.geeksforgeeks.org/cpp/setw-function-in-cpp-with-examples/ - setw() use;
+11. https://www.geeksforgeeks.org/cpp/how-to-delete-multiple-elements-from-vector-in-cpp/ - clear() use
