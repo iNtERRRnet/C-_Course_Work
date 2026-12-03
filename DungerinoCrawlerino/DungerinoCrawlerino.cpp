@@ -35,13 +35,13 @@ Effect poison("Poison", 20);
 
 int main()
 {
-    //character selection
-    cout << "Choose a character: " << endl;
-    cout << "1: Selene, knight. High HP, armour, low MP" << endl;
-    cout << "2: Leda, mage. High MP, low HP and armour" << endl;
-    cout << "3: Ninae, alchemist. Middling stats, but uses damage over time effects to fight" << endl;
+    cout << "Choose a character: " << endl
+        << "1: Selene, knight. High HP, armour, low MP" << endl
+        << "2: Leda, mage. High MP, low HP and armour" << endl
+        << "3: Ninae, alchemist. Middling stats, but uses damage over time effects to fight" << endl
+        << "-------------------------------" << endl;
                   
-    //defines character stats for Player object creation
+    //character selection and stat definition for Player object creation
     while(flag)
     {
         if(GetKeyState('1') & 0x8000)
@@ -108,20 +108,19 @@ int main()
     //from https://coderslegacy.com/c/detect-key-presses-cpp/
     while(flag && player.getHP() > 0) 
     {
+        bool battleFinished = false;
+
         //keycodes from https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
         if(GetKeyState('W') & 0x8000)
         {
             try
             {
-                //
-                Audio::playSound("sound_files/");
                 level1.move('W');
                 //rolls for an enemy encounter and the returns that enemy into the prevously defined Enemy object
                 if(level1.enemyEncounter(&enemy))
                 {
-                    //
-                    Audio::playSound("sound_files/");
                     battleSystem(player, enemy);
+                    battleFinished = true;
                 }
                 //used to prevent the conition firing multiple times during a key press
                 Sleep(delay);
@@ -140,6 +139,7 @@ int main()
                 if(level1.enemyEncounter(&enemy))
                 {
                     battleSystem(player, enemy);
+                    battleFinished = true;
                 }
                 Sleep(delay);
             }
@@ -156,6 +156,7 @@ int main()
                 if(level1.enemyEncounter(&enemy))
                 {
                     battleSystem(player, enemy);
+                    battleFinished = true;
                 }
                 Sleep(delay);
             }
@@ -172,6 +173,7 @@ int main()
                 if(level1.enemyEncounter(&enemy))
                 {
                     battleSystem(player, enemy);
+                    battleFinished = true;
                 }
                 Sleep(delay);
             }
@@ -189,6 +191,11 @@ int main()
         else if(GetKeyState(VK_ESCAPE) & 0x8000)
         {
             flag = 0;
+        }
+
+        if(battleFinished)
+        {
+            level1.printLevelMap();
         }
     }
 

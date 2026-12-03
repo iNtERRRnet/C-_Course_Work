@@ -1,4 +1,15 @@
 #pragma once
+
+// from https ://stackoverflow.com/questions/79839478/including-windows-h-is-producing-errors-of-byte-ambiguous-symbol
+#ifdef _WIN32
+// Windows has a symbol byte that conflicts with Standard C++17 or newer
+// std::byte if you've used "using namespace std".  If you're not willing
+// to entirely change your software to eliminate the using, one solution
+// is to define this flag before Windows.h might be included.
+#define WIN32_LEAN_AND_MEAN 0
+#endif
+
+#include <windows.h>
 #include "Tile.h"
 #include "Enemy.h"
 #include <vector>
@@ -124,6 +135,10 @@ class Level
 				}
 				cout << endl;
 			}
+			cout << "-------------------------------" << endl
+				<< "W/A/S/D - move" << endl
+				<< "R - restore HP and MP" << endl
+				<< "-------------------------------" << endl;
 		}
 
 		void move(char key)
@@ -196,6 +211,10 @@ class Level
 				//throws an exception that is cought in the main() function to prevent enemy encounters
 				throw 1;
 			}
+			//Footsteps_Stiletto_Stone_Walk01.wav by marb7e -- https://freesound.org/s/620343/ -- License: Attribution 4.0
+			Audio::playSound("sound_files/walk.wav");
+			Sleep(100);
+			Audio::playSound("sound_files/walk.wav");
 			printLevelMap();
 		}
 };

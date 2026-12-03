@@ -25,10 +25,12 @@ int delay = 500;
 
 export void battleSystem(Player& player, Enemy& enemy)
 {
+    cout << "-------------------------------" << endl;
     cout << player.getName() << " encountered a " << enemy.getName() << endl;
 
 	while(player.getHP() > 0 && enemy.getHP() > 0)
 	{
+        cout << "-------------------------------" << endl;
         //from https://www.geeksforgeeks.org/cpp/setw-function-in-cpp-with-examples/
         cout << left << setw(15) << enemy.getName() << " | " << player.getName() << endl
             << "HP: " << left << setw(11) << enemy.getHP() << " | " << "HP: " << player.getHP() << endl
@@ -37,13 +39,14 @@ export void battleSystem(Player& player, Enemy& enemy)
 
         cout << "-------------------------------" << endl;
 
-        cout << "Abilities: " << endl;
-        cout << "1: " << "Basic Hit, MP: 0, Multiplier: 1, Gently hit you foe, does damage equal to your strength" << endl;
+        cout << "Abilities: " << endl
+            << "1: " << "Basic Hit, MP: 0, Multiplier: 1, Gently hit you foe, does damage equal to your strength" << endl;
         //Prints player's ability list
         for(int i = 0; i < 3; i++)
         {
             cout << i + 2 << ": " << player.getAbilityName(i) << ", MP: " << player.getAbilityCost(i) << ", Multiplier: " << player.getAbilityDamageMult(i) << ", " << player.getAbilityDescription(i) << endl;
         }
+        cout << "-------------------------------" << endl;
 
         //from https://coderslegacy.com/c/detect-key-presses-cpp/
         while(true)
@@ -173,6 +176,8 @@ export void battleSystem(Player& player, Enemy& enemy)
             //Jingle_Win_01.wav by LittleRobotSoundFactory -- https://freesound.org/s/270545/ -- License: Attribution 4.0
             Audio::playSound("sound_files/win.wav");
             cout << player.getName() << " has defeated " << enemy.getName() << endl;
+            cout << "-------------------------------" << endl;
+            cout << "-------------------------------" << endl;
             break;
         }
         else if(player.getHP() <= 0)
@@ -180,6 +185,8 @@ export void battleSystem(Player& player, Enemy& enemy)
             //Jingle_Win_01.wav by LittleRobotSoundFactory -- https://freesound.org/s/270545/ -- License: Attribution 4.0
             Audio::playSound("sound_files/lose.wav");
             cout << enemy.getName() << " has defeated " << player.getName() << endl;
+            cout << "-------------------------------" << endl;
+            cout << "-------------------------------" << endl;
             break;
         }
 

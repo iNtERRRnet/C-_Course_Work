@@ -1,5 +1,14 @@
 #pragma once
 
+//from https://stackoverflow.com/questions/79839478/including-windows-h-is-producing-errors-of-byte-ambiguous-symbol
+#ifdef _WIN32
+// Windows has a symbol byte that conflicts with Standard C++17 or newer
+// std::byte if you've used "using namespace std".  If you're not willing
+// to entirely change your software to eliminate the using, one solution
+// is to define this flag before Windows.h might be included.
+#define WIN32_LEAN_AND_MEAN 0
+#endif
+
 //from https://www.3dgep.com/Audio/
 #include <Audio/Audio.hpp>
 
@@ -8,6 +17,7 @@
 #include <cmath>
 #include <vector>
 #include "Effect.h"
+#include <Windows.h>
 using namespace std;
 
 class Being
@@ -97,18 +107,21 @@ class Being
 			{
 				if(effectsList[i].getName() == "Poison")
 				{
-					//
-					Audio::playSound("sound_files/");
+					//Bubbling.wav by romulofs -- https://freesound.org/s/127540/ -- License: Creative Commons 0
+					Audio::playSound("sound_files/poison.wav");
+					Sleep(100);
 				}
 				else if(effectsList[i].getName() == "Frostbite")
 				{
-					//
-					Audio::playSound("sound_files/");
+					//Ice Frost Spell Skill by EminYILDIRIM -- https://freesound.org/s/550266/ -- License: Attribution 4.0
+					Audio::playSound("sound_files/freeze.wav");
+					Sleep(100);
 				}
 				else if(effectsList[i].getName() == "Burning")
 				{
 					//Matches burning_01.WAV by Leandri140029 -- https://freesound.org/s/437547/ -- License: Creative Commons 0
 					Audio::playSound("sound_files/burn.wav");
+					Sleep(100);
 				}
 				cout << effectsList[i].getName() << " dealt " << effectsList[i].getDamage() << " damage to " << name << endl;
 				takeDamage(effectsList[i].getDamage());
