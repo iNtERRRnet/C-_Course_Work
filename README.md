@@ -1,18 +1,18 @@
 # DungerinoCrawlerino
 
-  DungerinoCrawlerino is a small and simple dungeon crawler style game played in the console. It sets the player character in a predetermined 2D grid and lets them walk in it. The goal is to reach the end of the dungeon.
+DungerinoCrawlerino is a small and simple dungeon crawler style game played in the console. It sets the player character in a predetermined 2D grid and lets them walk in it. The goal is to reach the end of the dungeon.
 
-  The dungeon generation is handled in two parts: populating the 2D vector (Level1::createLevel()) and drawing it in the console (Level::printLevelMap()). Movement (Level::move()) moved the player character. It uses try/catch blocks to properly signify movement, block extra functions (like monster spawns) and catch out of bounds exceptions. 
+The dungeon generation is handled in two parts: populating the 2D vector (Level1::createLevel()) and drawing it in the console (Level::printLevelMap()). Movement (Level::move()) moved the player character. It uses try/catch blocks to properly signify movement, block extra functions (like monster spawns) and catch out of bounds exceptions. 
 <img width="755" height="415" alt="Screenshot of previously mentioned functionality" src="https://github.com/user-attachments/assets/e3c07448-48f2-4644-9100-7a00fd09515e" />
-  Enemy encounters (Level::enemyEncounter()) use RNG to determine the name of the enemy and whether they'll spawn. It also returns an Enemy object for use in other functions.
+Enemy encounters (Level::enemyEncounter()) use RNG to determine the name of the enemy and whether they'll spawn. It also returns an Enemy object for use in other functions.
 <img width="776" height="364" alt="Screenshot of enemy encounter logic" src="https://github.com/user-attachments/assets/5b5864b1-89a2-4a44-800b-f76c1d1df024" />
 
-  Battles are handled by the BattleSystem module (battleSystem.ixx). It provides a battleSystem function that takes the existing Player object and the Enemy object returned by enemyEncounter(). While the enemy logic is simple, they only attack for a set amount of damage, the player has a choice of 4 abilities: a simple attack and 3 abilities unique to each character. Each ability deals a different amount of damage and may have different effects depending on the character. 
+Battles are handled by the BattleSystem module (battleSystem.ixx). It provides a battleSystem function that takes the existing Player object and the Enemy object returned by enemyEncounter(). While the enemy logic is simple, they only attack for a set amount of damage, the player has a choice of 4 abilities: a simple attack and 3 abilities unique to each character. Each ability deals a different amount of damage and may have different effects depending on the character. 
 <img width="484" height="382" alt="Screenshot of the 3rd character ability" src="https://github.com/user-attachments/assets/4941fb7b-115f-4af8-8cc3-9ea09f0b1670" /> 
 
-  The library used in this project is Audio Library. It is a very minimalist audio playing library. It is used solely for playing sound effects, that are stored in the sound_files folder in the project. 
+The library used in this project is Audio Library. It is a very minimalist audio playing library. It is used solely for playing sound effects, that are stored in the sound_files folder in the project. 
 <img width="870" height="290" alt="Screenshot of the Audio Library use" src="https://github.com/user-attachments/assets/8f9f3c20-226c-4348-8404-7d28bd198b23" />
-  An external header file was also used: the Windows.h header. It is used to obtain user input by listening to key presses. It is extensively used for movement, selection and battle.
+An external header file was also used: the Windows.h header. It is used to obtain user input by listening to key presses. It is extensively used for movement, selection and battle.
 <img width="873" height="427" alt="screenshot showing the use of both the audio library and windows header file." src="https://github.com/user-attachments/assets/2ae74876-f3d3-46da-add2-6ae0b1eae532" />
 
 # Test Cases
