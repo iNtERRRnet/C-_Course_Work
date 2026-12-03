@@ -199,5 +199,15 @@ int main()
         }
     }
 
+    //print if player gets defeated
+    if(player.getHP() <= 0)
+    {
+        //Jingle_Lose_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/270529/ -- License: Attribution 4.0
+        Audio::playSound("sound_files/lose.wav");
+        cout << enemy.getName() << " has defeated " << player.getName() << endl;
+        cout << "-------------------------------" << endl;
+        Sleep(delay);
+    }
+
     return 0;
 }

@@ -53,7 +53,18 @@ class Level
 			this->currentY = startY;
 		}
 
-		virtual ~Level()
+		~Level()
+		{
+			//from https://www.geeksforgeeks.org/cpp/how-to-delete-multiple-elements-from-vector-in-cpp/
+			map.clear();
+		}
+
+		virtual void bossEncounter(Enemy* enemy)
+		{
+
+		}
+
+		virtual void chest()
 		{
 
 		}
@@ -63,8 +74,19 @@ class Level
 		{
 			double dice_roll = distribution(generator);
 
+			//first two check for bosses or chests
+			if(currentX == 1 && currentY == 8)
+			{
+				bossEncounter(enemy);
+				return true;
+			}
+			else if(currentX == 1 && currentY == 6)
+			{
+				chest();
+				return false;
+			}
 			//uses two condition: one for randon encounters and one for forced after the player hasn't encountered one in a while
-			if((dice_roll >= 75 && counter >= 3) || counter == 7)
+			else if((dice_roll >= 75 && counter >= 3) || counter == 7)
 			{
 				counter = 0;
 				//from https://cplusplus.com/reference/random/

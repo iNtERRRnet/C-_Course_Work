@@ -44,7 +44,8 @@ class Being
 
 		~Being()
 		{
-
+			//from https://www.geeksforgeeks.org/cpp/how-to-delete-multiple-elements-from-vector-in-cpp/
+			effectsList.clear();
 		}
 
 		string getName()

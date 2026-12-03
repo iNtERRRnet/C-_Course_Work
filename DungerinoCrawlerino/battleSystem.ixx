@@ -75,6 +75,13 @@ export void battleSystem(Player& player, Enemy& enemy)
             }
             else if(GetKeyState('2') & 0x8000)
             {
+                if(player.getMP() < player.getAbilityCost(0))
+                {
+                    cout << "Not enough MP." << endl;
+                    Sleep(delay);
+                    continue;
+                }
+
                 if (player.getName() == "Selene")
                 {
                     //Large sword swing by Squirrel_404 -- https://freesound.org/s/737748/ -- License: Attribution 4.0
@@ -102,6 +109,13 @@ export void battleSystem(Player& player, Enemy& enemy)
             }
             else if(GetKeyState('3') & 0x8000)
             {
+                if(player.getMP() < player.getAbilityCost(0))
+                {
+                    cout << "Not enough MP." << endl;
+                    Sleep(delay);
+                    continue;
+                }
+
                 if (player.getName() == "Selene")
                 {
                     //Large sword swing by Squirrel_404 -- https://freesound.org/s/737748/ -- License: Attribution 4.0
@@ -127,6 +141,13 @@ export void battleSystem(Player& player, Enemy& enemy)
             }
             else if(GetKeyState('4') & 0x8000)
             {
+                if(player.getMP() < player.getAbilityCost(0))
+                {
+                    cout << "Not enough MP." << endl;
+                    Sleep(delay);
+                    continue;
+                }
+
                 if (player.getName() == "Selene")
                 {
                     //Heal (Pixel SFX Free) by heyheytheree -- https://freesound.org/s/871892/ -- License: Attribution 4.0
@@ -170,21 +191,12 @@ export void battleSystem(Player& player, Enemy& enemy)
         //goes through enemy's effectsList and applies each effects DoT damage
         enemy.takeDoTDamage();
 
-        //checks for player and enemy defeat
+        //checks for enemy defeat
         if(enemy.getHP() <= 0)
         {
             //Jingle_Win_01.wav by LittleRobotSoundFactory -- https://freesound.org/s/270545/ -- License: Attribution 4.0
             Audio::playSound("sound_files/win.wav");
             cout << player.getName() << " has defeated " << enemy.getName() << endl;
-            cout << "-------------------------------" << endl;
-            cout << "-------------------------------" << endl;
-            break;
-        }
-        else if(player.getHP() <= 0)
-        {
-            //Jingle_Win_01.wav by LittleRobotSoundFactory -- https://freesound.org/s/270545/ -- License: Attribution 4.0
-            Audio::playSound("sound_files/lose.wav");
-            cout << enemy.getName() << " has defeated " << player.getName() << endl;
             cout << "-------------------------------" << endl;
             cout << "-------------------------------" << endl;
             break;

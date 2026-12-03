@@ -66,4 +66,9 @@ class Level1 : public Level
 		{
 			*enemy = Enemy("Orc", 500, 0, 3, 5, 3);
 		}
+
+		void chest()
+		{
+			cout << "Inside the chest there is only a small note reading: 'I eated cement. It bad.'." << endl;
+		}
 };

@@ -22,7 +22,7 @@ class Player : public Being
 
 		~Player()
 		{
-
+			abilityList.clear();
 		}
 
 		//getters for specific abilites in player's abilityList
@@ -55,5 +55,6 @@ class Player : public Being
 		{
 			HP = maxHP;
 			MP = maxMP;
+			cout << name << " has rested. HP and MP restored." << endl;
 		}
 };
