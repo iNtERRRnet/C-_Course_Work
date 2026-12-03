@@ -20,9 +20,27 @@
 Enemy encounter:
 - Pre-Conditions: Player has chosen a character.
 - Test steps:
-- 1. Press W/A/S/D to move to the next map tile;
-- 2. Repeat 1.
+  1. Press W/A/S/D to move to the next map tile;
+  2. Repeat 1.
 - Expected results: In no more than 7 key presses, the player will encounter an enemy.
+
+Health dropping to 0 ends the game:
+- Pre-Condition: Player has chosen a character.
+- Test steps:
+  1. Press W/A/S/D to move to the next map tile;
+  2. Repeat 1 until enemy encountered;
+  3. Defeat the enemy;
+  4. Start over from 1.
+- Expected result: Eventually, the player's health will drop to 0 and the game will end.
+
+Enemy suffering from at least 3 DoT effects suffers Overload.
+- Pre-Condition: Ninae has been chosen as the player character.
+- Test steps:
+  1. Reach the end of the dungeon to encounter the boss;
+  2. Use Poison Potion;
+  3. Use Frost Potion;
+  4. Use Fire Potion;
+- Expected result: A line will be output to the console, which informs the player that the enemy has suffered from Overload.
 
 # Demonstration
 
