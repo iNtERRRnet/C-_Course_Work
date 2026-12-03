@@ -103,28 +103,39 @@ class Being
 		//goes through the being's effectsList and triggers every damage over time effect in there
 		void takeDoTDamage()
 		{
+			int DoTTimes = 0;
+
 			for(int i = 0; i < effectsList.size(); i++)
 			{
 				if(effectsList[i].getName() == "Poison")
 				{
 					//Bubbling.wav by romulofs -- https://freesound.org/s/127540/ -- License: Creative Commons 0
 					Audio::playSound("sound_files/poison.wav");
+					DoTTimes++;
 					Sleep(100);
 				}
 				else if(effectsList[i].getName() == "Frostbite")
 				{
 					//Ice Frost Spell Skill by EminYILDIRIM -- https://freesound.org/s/550266/ -- License: Attribution 4.0
 					Audio::playSound("sound_files/freeze.wav");
+					DoTTimes++;
 					Sleep(100);
 				}
 				else if(effectsList[i].getName() == "Burning")
 				{
 					//Matches burning_01.WAV by Leandri140029 -- https://freesound.org/s/437547/ -- License: Creative Commons 0
 					Audio::playSound("sound_files/burn.wav");
+					DoTTimes++;
 					Sleep(100);
 				}
 				cout << effectsList[i].getName() << " dealt " << effectsList[i].getDamage() << " damage to " << name << endl;
 				takeDamage(effectsList[i].getDamage());
+
+				if(DoTTimes >= 3)
+				{
+					cout << name << " suffered from Overload, dealing 100 extra damage." << endl;
+					takeDamage(100);
+				}
 			}
 		}
 };

@@ -64,6 +64,6 @@ class Level1 : public Level
 
 		void bossEncounter(Enemy * enemy)
 		{
-			*enemy = Enemy("Orc", 500, 0, 3, 15, 3);
+			*enemy = Enemy("Orc", 500, 0, 3, 5, 3);
 		}
 };
