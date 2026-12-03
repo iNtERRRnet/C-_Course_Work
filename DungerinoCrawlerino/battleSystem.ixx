@@ -29,6 +29,7 @@ export void battleSystem(Player& player, Enemy& enemy)
 
 	while(player.getHP() > 0 && enemy.getHP() > 0)
 	{
+        //from https://www.geeksforgeeks.org/cpp/setw-function-in-cpp-with-examples/
         cout << left << setw(15) << enemy.getName() << " | " << player.getName() << endl
             << "HP: " << left << setw(11) << enemy.getHP() << " | " << "HP: " << player.getHP() << endl
             << "MP: " << left << setw(11) << enemy.getMP() << " | " << "MP: " << player.getMP() << endl
@@ -38,6 +39,7 @@ export void battleSystem(Player& player, Enemy& enemy)
 
         cout << "Abilities: " << endl;
         cout << "1: " << "Basic Hit, MP: 0, Multiplier: 1, Gently hit you foe, does damage equal to your strength" << endl;
+        //Prints player's ability list
         for(int i = 0; i < 3; i++)
         {
             cout << i + 2 << ": " << player.getAbilityName(i) << ", MP: " << player.getAbilityCost(i) << ", Multiplier: " << player.getAbilityDamageMult(i) << ", " << player.getAbilityDescription(i) << endl;
@@ -48,6 +50,7 @@ export void battleSystem(Player& player, Enemy& enemy)
         {
             if(GetKeyState('1') & 0x8000)
             {
+                //plays different attack sounds for each character
                 if(player.getName() == "Selene")
                 {
                     //Large sword swing by Squirrel_404 -- https://freesound.org/s/737748/ -- License: Attribution 4.0
@@ -84,9 +87,13 @@ export void battleSystem(Player& player, Enemy& enemy)
                     //Glass Shatter 3 by lurpsis -- https://freesound.org/s/444136/ -- License: Creative Commons 0
                     Audio::playSound("sound_files/glassshater.flac");
                 }
+                //deals damage to enemy
                 player.dealDamage(enemy, player.getAbilityDamageMult(0));
+                //subtracts MP from ability use
                 player.setMP(player.getMP() - player.getAbilityCost(0));
+                //applies damage over time effects if applicable
                 player.applyDoT(enemy, player.getEffect(0));
+                //used to prevent the conition firing multiple times during a key press
                 Sleep(delay);
                 break;
             }
@@ -132,6 +139,7 @@ export void battleSystem(Player& player, Enemy& enemy)
                     //Glass Shatter 3 by lurpsis -- https://freesound.org/s/444136/ -- License: Creative Commons 0
                     Audio::playSound("sound_files/glassshater.flac");
                 }
+                //used for Selene's healing ability
                 if(player.getAbilityDamageMult(2) == 0)
                 {
                     int newHP = player.getHP() + 50;
@@ -156,8 +164,10 @@ export void battleSystem(Player& player, Enemy& enemy)
             }
         }
 
+        //goes through enemy's effectsList and applies each effects DoT damage
         enemy.takeDoTDamage();
 
+        //checks for player and enemy defeat
         if(enemy.getHP() <= 0)
         {
             //Jingle_Win_01.wav by LittleRobotSoundFactory -- https://freesound.org/s/270545/ -- License: Attribution 4.0

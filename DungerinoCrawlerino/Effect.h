@@ -8,6 +8,7 @@ class Effect
 	int damage;
 
 	public:
+		//constructor with default values for abilities without effects
 		Effect(string name = "none", int damage = 0)
 		{
 			this->name = name;

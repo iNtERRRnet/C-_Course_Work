@@ -35,11 +35,13 @@ Effect poison("Poison", 20);
 
 int main()
 {
+    //character selection
     cout << "Choose a character: " << endl;
     cout << "1: Selene, knight. High HP, armour, low MP" << endl;
     cout << "2: Leda, mage. High MP, low HP and armour" << endl;
     cout << "3: Ninae, alchemist. Middling stats, but uses damage over time effects to fight" << endl;
                   
+    //defines character stats for Player object creation
     while(flag)
     {
         if(GetKeyState('1') & 0x8000)
@@ -92,17 +94,21 @@ int main()
         }
     }
 
+    //Player object creation
     Player player(name, HP, MP, armour, strength, 1, abilities);
+    //Dummy enemy object creation that will be overwritten later
     Enemy enemy("aa", 1, 0, 1, 1, 1);
 
-    Level1 level1(12, 10, 1, 9, 9);
+    //Level object creation and drawing
+    Level1 level1;
     level1.createLevel();
     level1.printLevelMap();
 
-    flag = 1;
+    //A loop that "listens" for specific key input
     //from https://coderslegacy.com/c/detect-key-presses-cpp/
     while(flag && player.getHP() > 0) 
     {
+        //keycodes from https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
         if(GetKeyState('W') & 0x8000)
         {
             try
@@ -110,14 +116,17 @@ int main()
                 //
                 Audio::playSound("sound_files/");
                 level1.move('W');
+                //rolls for an enemy encounter and the returns that enemy into the prevously defined Enemy object
                 if(level1.enemyEncounter(&enemy))
                 {
                     //
                     Audio::playSound("sound_files/");
                     battleSystem(player, enemy);
                 }
+                //used to prevent the conition firing multiple times during a key press
                 Sleep(delay);
             }
+            //used to prevent rolling for an enemy encounter if certain conditions in move() are met
             catch(int errorCode)
             {
                 Sleep(delay);
@@ -176,6 +185,7 @@ int main()
             player.rest();
             Sleep(delay);
         }
+        //breaks the loop if esc is pressed
         else if(GetKeyState(VK_ESCAPE) & 0x8000)
         {
             flag = 0;

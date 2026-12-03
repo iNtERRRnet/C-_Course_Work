@@ -25,6 +25,7 @@ class Player : public Being
 
 		}
 
+		//getters for specific abilites in player's abilityList
 		string getAbilityName(int i)
 		{
 			return abilityList[i].getName();

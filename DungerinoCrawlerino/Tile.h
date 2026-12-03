@@ -11,6 +11,7 @@ class Tile
 		Tile(string a)
 		{
 			name = a;
+			//hasVisited is set to false so only tiles around the player are seen
 			hasVisited = false;
 		}
 
@@ -34,4 +35,3 @@ class Tile
 			hasVisited = newHasVisited;
 		}
 };
-

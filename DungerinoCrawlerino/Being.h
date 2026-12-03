@@ -72,6 +72,7 @@ class Being
 			HP -= damage;
 		}
 
+		//damage dealing function with a default modifier value, so both players and enemies could use it
 		void dealDamage(Being& target, double modifier = 1)
 		{
 			double damage = floor((strength - target.armour) * modifier);
@@ -80,6 +81,7 @@ class Being
 			cout << target.name << " took " << damage << endl;
 		}
 
+		//adds player attack effect to the targets effectList
 		void applyDoT(Being& target, Effect effect)
 		{
 			if(effect.getName() != "none")
@@ -88,6 +90,7 @@ class Being
 			}
 		}
 
+		//goes through the being's effectsList and triggers every damage over time effect in there
 		void takeDoTDamage()
 		{
 			for(int i = 0; i < effectsList.size(); i++)

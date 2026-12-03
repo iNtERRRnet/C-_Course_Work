@@ -47,15 +47,18 @@ class Level
 
 		}
 
+		//uses RNG to determine enemy encounters and then returns 2 values: a bool and an Eenemy object
 		bool enemyEncounter(Enemy * enemy)
 		{
 			double dice_roll = distribution(generator);
 
+			//uses two condition: one for randon encounters and one for forced after the player hasn't encountered one in a while
 			if((dice_roll >= 75 && counter >= 3) || counter == 7)
 			{
 				counter = 0;
 				//from https://cplusplus.com/reference/random/
 				static uniform_int_distribution<size_t> enemyNameDistribution{ 0, 3 };
+				//defines the returnable enemy object
 				*enemy = Enemy(enemyNames[enemyNameDistribution(generator)], 100, 0, 1, 10, monsterLevel);
 				return true;
 			}
@@ -77,6 +80,7 @@ class Level
 						//from https://www.geeksforgeeks.org/cpp/vector-at-in-cpp-stl/
 						map.at(currentY + i).at(currentX + j).setHasVisited(true);
 					}
+					//catches out of bounds exceptions if at() throws them
 					catch(const out_of_range&)
 					{
 						continue;
@@ -84,6 +88,7 @@ class Level
 				}
 			}
 
+			//prints the map tiles in the console depending on the name of the tiles in the vector
 			for(int y = 0; y < map.size(); y++)
 			{
 				for(int x = 0; x < map[y].size(); x++)
@@ -125,6 +130,7 @@ class Level
 		{
 			try
 			{
+				//defines safe X and Y values to return to if out of bounds is thrown
 				safeX = currentX;
 				safeY = currentY;
 
@@ -132,6 +138,7 @@ class Level
 				{
 					if(map[currentY - 1][currentX].getName() == "Wall")
 					{
+						//throws an exception that is cought in the main() function to prevent enemy encounters
 						throw 1;
 					}
 					else
@@ -183,8 +190,10 @@ class Level
 			}
 			catch(const out_of_range&)
 			{
+				//returns the player character to in bound X and Y values
 				currentX = safeX;
 				currentY = safeY;
+				//throws an exception that is cought in the main() function to prevent enemy encounters
 				throw 1;
 			}
 			printLevelMap();

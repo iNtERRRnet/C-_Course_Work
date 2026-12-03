@@ -13,20 +13,4 @@ class Enemy : public Being
         {
 
         }
-
-        Enemy(const Enemy& other) : Being(other)
-        {
-
-        }
-
-        Enemy& operator=(const Enemy& other)
-        {
-            if(this != &other)
-            {
-                Being::operator=(other);
-            }
-
-            return *this;
-        }
 };
-

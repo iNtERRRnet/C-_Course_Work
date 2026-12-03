@@ -12,6 +12,7 @@ class Ability
 	Effect effect;
 
 	public:
+		//sets the effect to a default none Effect object unless a different effect is specified
 		Ability(string name, double damageMult, int MPCost, string description, Effect effect = Effect{})
 		{
 			this->name = name;
